@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 // 인생네컷 받기 (시안 "받기 웹페이지": 사진 띠 + 사진 저장 · 움직이는 띠 + 영상 저장, 2026-10-22 사용자 "스캔해서 이동한 페이지에서 사진 영상 둘 다").
 // 사진 저장 — 아이폰: 사파리는 사진 파일을 공유 창으로만 사진첩에 넣을 수 있다 → 공유 창("이미지 저장").
@@ -288,6 +288,12 @@ export function BoothReceive({
   const [videoFile, setVideoFile] = useState<File | null>(null);
   const [clipState, setClipState] = useState<ClipState>("loading");
   const [note, setNote] = useState<string | null>(null);
+  // 가로 두 컷 프레임(가로가 더 긴 사진 — 2026-12-08): 사진 · 영상을 나란히 두면 한 칸이 손톱만 해진다 → 위아래로 한 줄씩.
+  // 사진을 읽어야 알 수 있다 (서버는 크기를 모른다). 이미 읽힌 사진(서버가 그린 뒤 바로)도 보게 ref 로도 본다
+  const [wide, setWide] = useState(false);
+  const measure = useCallback((image: HTMLImageElement | null) => {
+    if (image && image.complete && image.naturalWidth > 0) setWide(image.naturalWidth > image.naturalHeight);
+  }, []);
 
   useEffect(() => {
     let alive = true;
@@ -342,7 +348,7 @@ export function BoothReceive({
   const photo = (className: string) => (
     // 저장소의 사진을 그대로 (크기를 바꾸면 화질이 떨어진다)
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={photoUrl} alt={`${label} 인생네컷`} className={className} />
+    <img ref={measure} onLoad={(event) => measure(event.currentTarget)} src={photoUrl} alt={`${label} 인생네컷`} className={className} />
   );
   const noteLine = (
     <p aria-live="polite" className="mt-3 min-h-[22px] text-center text-[14px] font-bold text-[var(--soft)]">
@@ -381,7 +387,7 @@ export function BoothReceive({
   return (
     <div className="mt-7 w-full">
       <OpenInBrowser />
-      <div className="mt-1 grid w-full grid-cols-2 items-end gap-4">
+      <div className={`mt-1 grid w-full ${wide ? "grid-cols-1 gap-7" : "grid-cols-2 items-end gap-4"}`}>
         <div className="flex flex-col items-center gap-3.5">
           {photo(`block h-auto w-full ${FRAME_SHADOW}`)}
           <SaveButton label="사진 저장" onClick={savePhoto} tone={CORAL} />
