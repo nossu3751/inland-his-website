@@ -10,6 +10,7 @@ import { PaperPage } from "../../components/PaperPage";
 //   https://www.inlandhis.com/app/letgo/<초대 번호>  (내려놓기 방 링크 초대 → 앱 /letgo/join?code=…)
 //   https://www.inlandhis.com/app/booth/remote?c=<연결 번호>  (인생네컷 부스의 리모컨 QR → 앱 /booth/remote?c=…)
 //   https://www.inlandhis.com/app/play/<게임>/<초대 번호>  (같이 놀기 초대 — 말씀 씨름 · 말씀 OX · 양 오목 → 앱 /pet/join?code=…)
+//   https://www.inlandhis.com/app/welcome/<등록 값>  (새가족 등록 끝 화면의 QR — /welcome → 앱 /onboarding/card?token=…)
 // 카카오톡·문자는 앱 전용 주소(inlandhisapp://)를 링크로 만들어 주지 않아서, 앱은 이 https 주소를 공유하고
 // 이 페이지의 버튼이 앱을 연다. 앱이 없으면 스토어로 안내한다.
 // (다음 앱 스토어 배포에서 유니버설 링크를 붙이면, 앱이 설치된 사람은 이 페이지 없이 바로 앱이 열린다.)
@@ -28,6 +29,8 @@ const BOOTH_PAIR_PATTERN = /^[A-HJ-NP-Z2-9]{6}$/;
 // 같이 놀기 초대 (앱 lib/pet/game-invite.ts · lib/app-link.ts 와 같은 모양: 게임 셋, 번호는 영문 소문자 · 숫자 12자)
 const PLAY_CODE_PATTERN = /^[a-z0-9]{12}$/;
 const PLAY_GAMES: Record<string, string> = { wrestle: "말씀 씨름", ox: "말씀 OX", omok: "양 오목" };
+// 새가족 등록 값 (HIS 앱 서버 welcome_card.claim_token — 16진수 32자, 앱 lib/app-link.ts 와 같은 모양)
+const WELCOME_TOKEN_PATTERN = /^[0-9a-f]{32}$/;
 
 type Props = {
   params: Promise<{ path: string[] }>;
@@ -77,6 +80,17 @@ async function resolveTarget(
       heading: "HIS 앱에서 같이 놀아요",
       body: "아래 단추를 누르면 HIS 앱에서 초대 화면이 바로 열려요. 누가 불렀는지는 앱에서 보여요.",
       description: "교회 친구가 HIS 앱 펫 놀이에 초대했어요. 눌러서 같이 해요.",
+    };
+  }
+  if (path[0] === "welcome" && path.length === 2 && WELCOME_TOKEN_PATTERN.test(path[1])) {
+    // 누구의 등록인지는 보여 주지 않는다 (이 주소를 가진 사람이 앱에 로그인하면 그 등록으로 시작한다)
+    return {
+      label: "새가족 등록",
+      deepLink: `${APP_SCHEME}:///onboarding/card?token=${path[1]}`,
+      title: null,
+      heading: "HIS 앱에서 바로 시작해요",
+      body: "앱을 받은 뒤 아래 단추를 누르면, 교회에서 쓴 정보가 그대로 들어간 채로 시작해요.",
+      description: "히즈에 오신 것을 환영해요. HIS 앱을 받아 바로 시작해 보세요.",
     };
   }
   if (path[0] === "event" && path.length === 1) {
