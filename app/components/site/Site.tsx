@@ -99,10 +99,12 @@ export function Site({ lang }: { lang: Lang }) {
                   <span key={line} className={`statement-line ${i === 1 ? "text-[var(--brand)]" : ""}`}>{line}</span>
                 ))}
               </h2>
-              <div className="stamp-sunday reveal" role="img" aria-label={`${t.hero.stampTop} ${sunday.month}.${sunday.day} 1:45 PM`}>
-                <span className="text-[13px] font-extrabold">{t.hero.stampTop}</span>
-                <span className="text-[36px] font-black leading-none tabular-nums">{sunday.month}.{sunday.day}</span>
-                <span className="text-[13px] font-extrabold">1:45 PM</span>
+              <div className="sunday-cal" role="img" aria-label={`${t.hero.stampTop} ${sunday.month}.${sunday.day} 1:45 PM`}>
+                <span className="sunday-cal-page">
+                  <span className="sunday-cal-month">{t.today.monthDay(sunday.month)}</span>
+                  <span className="sunday-cal-day">{sunday.day}</span>
+                  <span className="sunday-cal-foot">{t.today.weekday} · {t.week.time(13 * 60 + 45)}</span>
+                </span>
               </div>
             </div>
             <dl className="facts">

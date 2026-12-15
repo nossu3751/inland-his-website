@@ -8,7 +8,7 @@
 @font-face { font-family: "SUITE"; src: url("/fonts/SUITE-Heavy.otf") format("opentype"); font-weight: 900; font-display: swap; }
 @font-face { font-family: "RIDIBatang"; src: url("/fonts/RIDIBatang.otf") format("opentype"); font-weight: 400; font-display: swap; }
 
-/* 밝은 바탕 · 검정 글씨 · 보라는 포인트(His · 도장 · 작은 이름표)에만. 어두운 모드 없음 (2026-10-16 "너무 어둡고 게임 웹사이트 같아") */
+/* 밝은 바탕 · 검정 글씨 · 보라는 포인트(His · 일력 숫자 · 작은 이름표)에만. 어두운 모드 없음 (2026-10-16 "너무 어둡고 게임 웹사이트 같아") */
 :root {
   --brand: #8a2be2;
   --brand-deep: #6a1fc0;
@@ -111,15 +111,17 @@ a { text-underline-offset: 0.22em; text-decoration-thickness: 0.08em; }
   @keyframes word-out { to { opacity: 0; transform: translateY(-0.22em); filter: blur(6px); } }
   @keyframes word-in { from { opacity: 0; transform: translateY(0.28em); filter: blur(8px); } }
 
-  /* 이번 주일 도장 */
-  .stamp-sunday {
-    flex-shrink: 0; display: grid; place-items: center; align-content: center; gap: 3px;
-    width: 150px; height: 150px; border-radius: 50%;
-    background: var(--brand); color: #fff;
-    box-shadow: inset 0 0 0 5px #fff, inset 0 0 0 10px var(--brand), inset 0 0 0 12px #fff, 0 16px 30px -18px rgb(60 10 120 / 0.55);
-    transform: rotate(-12deg);
-  }
-  @media (max-width: 767px) { .stamp-sunday { display: none; } }
+  /* 이번 주일 일력: 한 장씩 뜯는 달력. 일요일 숫자만 보라, 뒤에 남은 장 두 겹 (2026-12-15 "도장이 AI slop 같다" → 일력으로) */
+  /* 크기는 --w 하나로: 안의 글자와 여백이 모두 이 폭에 비례한다 (넓은 화면 180px, 좁아지면 140px 까지) */
+  .sunday-cal { --w: clamp(140px, 14vw, 180px); position: relative; flex-shrink: 0; width: var(--w); margin: 8px 10px 0 0; transform: rotate(-5deg); line-height: 1; text-align: center; font-variant-numeric: tabular-nums; }
+  .sunday-cal::before, .sunday-cal::after { content: ""; position: absolute; inset: 0; border-radius: calc(var(--w) * 0.06) calc(var(--w) * 0.06) calc(var(--w) * 0.09) calc(var(--w) * 0.09); }
+  .sunday-cal::before { background: #d9d5e3; transform: translateY(calc(var(--w) * 0.074)) rotate(-1.8deg); box-shadow: 0 calc(var(--w) * 0.12) calc(var(--w) * 0.16) calc(var(--w) * -0.1) rgb(20 15 30 / 0.4); }
+  .sunday-cal::after { background: #e7e4ee; transform: translateY(calc(var(--w) * 0.037)) rotate(1.6deg); }
+  .sunday-cal-page { position: relative; z-index: 1; display: block; overflow: hidden; border-radius: calc(var(--w) * 0.06) calc(var(--w) * 0.06) calc(var(--w) * 0.09) calc(var(--w) * 0.09); background: #fff; transform-origin: 50% 0; }
+  .sunday-cal-month { display: block; padding: calc(var(--w) * 0.066) 0 calc(var(--w) * 0.059); background: var(--ink); color: #fff; font-size: calc(var(--w) * 0.11); font-weight: 800; line-height: 1.2; }
+  .sunday-cal-day { display: block; padding-top: calc(var(--w) * 0.059); font-size: calc(var(--w) * 0.632); font-weight: 900; letter-spacing: -0.04em; color: var(--brand); }
+  .sunday-cal-foot { display: block; padding: calc(var(--w) * 0.03) 0 calc(var(--w) * 0.103); font-size: calc(var(--w) * 0.096); font-weight: 800; line-height: 1.3; color: var(--ink); }
+  @media (max-width: 767px) { .sunday-cal { display: none; } }
   @keyframes thunk { from { transform: rotate(-12deg) scale(1.6); opacity: 0; } to { transform: rotate(-12deg) scale(1); opacity: 1; } }
 
   /* 쪽 */
@@ -205,13 +207,14 @@ a { text-underline-offset: 0.22em; text-decoration-thickness: 0.08em; }
     .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
     .statement-line { animation: line-up linear both; animation-timeline: view(); animation-range: entry 10% cover 30%; }
     .fill-word { animation: fill linear both; animation-timeline: view(); animation-range: entry 70% cover 42%; }
-    .stamp-sunday { animation: thunk-scroll linear both; animation-timeline: view(); animation-range: entry 30% cover 35%; }
+    .sunday-cal-page { animation: cal-flip linear both; animation-timeline: view(); animation-range: entry 30% cover 35%; }
     .phone-0 { animation: fan-left linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
     .phone-2 { animation: fan-right linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
   }
   @keyframes rise { from { opacity: 0.001; transform: translateY(32px); } to { opacity: 1; transform: none; } }
   @keyframes line-up { from { opacity: 0.08; transform: translateY(0.35em); } to { opacity: 1; transform: none; } }
   @keyframes fill { from { color: #cdc8d6; } to { color: var(--ink); } }
+  @keyframes cal-flip { from { transform: perspective(520px) rotateX(-82deg); opacity: 0; } 30% { opacity: 1; } to { transform: perspective(520px) rotateX(0); opacity: 1; } }
   @keyframes thunk-scroll { from { transform: rotate(8deg) scale(1.5); opacity: 0; } 60% { opacity: 1; } to { transform: rotate(-12deg) scale(1); opacity: 1; } }
   @keyframes fan-left { from { transform: rotate(0) translate(45%, 28px); } to { transform: rotate(-5deg) translateY(28px); } }
   @keyframes fan-right { from { transform: rotate(0) translate(-45%, 28px); } to { transform: rotate(5deg) translateY(28px); } }
