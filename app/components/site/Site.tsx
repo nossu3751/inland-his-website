@@ -311,6 +311,7 @@ export function Site({ lang }: { lang: Lang }) {
               <ul className="mt-3 space-y-2">
                 <li><Link className="footlink" href="/privacy-policy">{t.back.privacy}</Link></li>
                 <li><Link className="footlink" href="/delete-account">{t.back.deleteAccount}</Link></li>
+                <li><Link className="footlink" href="/brand">{t.back.brand}</Link></li>
               </ul>
             </div>
             <div>

@@ -56,12 +56,16 @@ function Cap({ title, children }: { title: string; children?: ReactNode }) {
   );
 }
 
+// 프로필 사진: 바탕과 H 의 자리 (정방형 그림과 원으로 잘린 모습이 같이 쓴다)
+const PROFILE_FILL: CSSProperties = { background: "linear-gradient(180deg, #D7A0FE, #7783D9)" };
+const PROFILE_MARK: CSSProperties = { left: "1.2%", top: "1.2%", width: "97.6%" };
+
 // 로고 넷과 분위기
 const LOGOS = [
   { src: WORDMARK, alt: "His 워드마크", width: "66%", name: "워드마크", kind: "", text: "손으로 쓴 글씨라 따뜻하고 친근해요. 이름이 그대로 읽혀서 히즈를 처음 보는 사람에게도 통해요. 앱과 웹사이트처럼 히즈가 주인공인 곳의 얼굴이에요." },
-  { src: SYMBOL_A, alt: "심볼 A 원판", width: "54%", name: "심볼 A", kind: "원판", text: "속을 채운 원이라 도장처럼 또렷해요. 작게 넣어도 묻히지 않아서, 포스터 한쪽에서 히즈가 만든 것임을 알려요." },
+  { src: SYMBOL_A, alt: "심볼 A 원판", width: "54%", name: "심볼 A", kind: "원판", text: "속을 채운 원이라 도장처럼 또렷해요. 작게 넣어도 묻히지 않아서, 포스터나 방송 화면 한쪽에서 히즈가 만든 것임을 알려요." },
   { src: SYMBOL_B, alt: "심볼 B 고리", width: "54%", name: "심볼 B", kind: "고리", text: "가는 선만 남아 가볍고 조용해요. 바탕이 그대로 비쳐서 그림의 분위기를 건드리지 않고 얹혀요." },
-  { src: SYMBOL_C, alt: "심볼 C 홀로 선 H", width: "62%", name: "심볼 C", kind: "홀로 선 H", text: "테두리 없이 획만 남아 가장 단정해요. 원으로 잘리는 프로필 사진이나 방송 화면 구석처럼, 틀이 이미 있는 곳에 써요." },
+  { src: SYMBOL_C, alt: "심볼 C 홀로 선 H", width: "62%", name: "심볼 C", kind: "홀로 선 H", text: "테두리 없이 획만 남아 가장 단정해요. 원으로 잘리는 프로필 사진처럼, 틀이 이미 있는 곳에 써요." },
 ];
 
 const SYMBOLS = [
@@ -294,38 +298,44 @@ export default function BrandGuidePage() {
           </div>
         </Sub>
 
-        <Sub id="use-profile" title="프로필 사진과 방송" note={<>틀이 이미 있는 곳이라 테두리 없는 심볼&nbsp;C&nbsp;를 써요.</>} className="guide-row">
+        {/* 홀로 선 H 는 지금은 원으로 잘리는 프로필 사진에만 쓴다 (방송 화면은 원판) */}
+        <Sub id="use-profile" title="프로필 사진" note={<>원으로 잘리는 프로필 사진에는 테두리 없는 심볼&nbsp;C&nbsp;를 써요. 홀로 선 H 는 지금은 여기에만 써요.</>} className="guide-row">
+          {/* 구글 프로필에 낸 그림에서 잰 값: 바탕 위 #D7A0FE → 아래 #7783D9, H 끝이 원 반지름의 91% 까지 (C 파일 폭 = 원 지름의 97.6%) — 원으로 잘려도 끝과 테두리 사이가 조금 남는다 */}
           <div>
             <div className="guide-field h-[250px]">
-              {/* 구글 프로필에 낸 그림에서 잰 값: 바탕 위 #D7A0FE → 아래 #7783D9, H 끝이 원 반지름의 91% 까지 (C 파일 폭 = 원 지름의 97.6%) — 원으로 잘려도 끝과 테두리 사이가 조금 남는다 */}
-              <div className="relative size-[168px] overflow-hidden rounded-full" style={{ background: "linear-gradient(180deg, #D7A0FE, #7783D9)" }}>
-                <img src={SYMBOL_C_WHITE} alt="심볼 C 홀로 선 H" className="absolute max-w-none" style={{ left: "1.2%", top: "1.2%", width: "97.6%" }} />
+              <div className="relative size-[168px] overflow-hidden" style={PROFILE_FILL}>
+                <img src={SYMBOL_C_WHITE} alt="정방형 그림에 넣은 심볼 C" className="absolute max-w-none" style={PROFILE_MARK} />
               </div>
             </div>
-            <Cap title="프로필 사진">원으로 잘려도 끝과 테두리 사이가 조금 남게 크게 넣어요.</Cap>
+            <Cap title="올리는 그림">정방형 그림에 H 를 크게 넣어요.</Cap>
           </div>
           <div>
-            <div className="relative flex h-[250px] items-center justify-center bg-[#2A2631] text-[14px] font-semibold text-[#A8A2B3]">
-              방송 화면
-              <img src={SYMBOL_C_WHITE} alt="심볼 C 홀로 선 H" className="absolute top-3.5 left-3.5 w-[54px]" />
+            <div className="guide-field h-[250px]">
+              <div className="relative size-[168px] overflow-hidden rounded-full" style={PROFILE_FILL}>
+                <img src={SYMBOL_C_WHITE} alt="원으로 잘린 프로필 사진의 심볼 C" className="absolute max-w-none" style={PROFILE_MARK} />
+              </div>
             </div>
-            <Cap title="방송 화면">왼쪽 위 구석에 작게 넣어요.</Cap>
+            <Cap title="원으로 잘린 모습">끝과 테두리 사이가 조금 남아요.</Cap>
           </div>
         </Sub>
 
-        <Sub id="use-poster" title="포스터" note="로고가 주인공이 아니어서 위쪽이나 구석에 작게 들어가요. 원판을 쓴 때가 많고, 고리나 워드마크를 쓴 적도 있어요." className="guide-row">
-          {/* 포스터는 위쪽 절반만 (아래쪽에는 사람 얼굴 · 이름 · 연락처가 있다) */}
+        <Sub id="use-poster" title="방송과 포스터" note="로고가 주인공이 아니어서 위쪽이나 구석에 작게 들어가요. 원판을 쓴 때가 많고, 고리나 워드마크를 쓴 적도 있어요." className="guide-row">
+          {/* 사람 얼굴 · 이름 · 연락처가 없는 쪽만 잘라 넣었다 (방송 화면은 왼쪽 위, 포스터 둘은 위쪽 절반) */}
+          <div>
+            <img src={`${A}/use-broadcast.jpg`} alt="왼쪽 위에 심볼 A 와 히즈 청년부 글자가 들어간 방송 화면" loading="lazy" className="aspect-[3/2] w-full object-cover" />
+            <Cap title="방송 화면">왼쪽 위에 심볼 A 원판</Cap>
+          </div>
           <div>
             <img src={`${A}/use-poster-top.jpg`} alt="위쪽 가운데에 심볼 A 가 들어간 포스터" loading="lazy" className="aspect-[3/2] w-full object-cover" />
-            <Cap title="위쪽">심볼 A 원판</Cap>
+            <Cap title="포스터 위쪽">심볼 A 원판</Cap>
           </div>
           <div>
             <img src={`${A}/use-poster-corner.jpg`} alt="왼쪽 위 구석에 심볼 A 가 들어간 포스터" loading="lazy" className="aspect-[3/2] w-full object-cover" />
-            <Cap title="구석">심볼 A 원판</Cap>
+            <Cap title="포스터 구석">심볼 A 원판</Cap>
           </div>
-          <div className="basis-full!">
-            <img src={`${A}/use-poster-ring.jpg`} alt="아래쪽에 심볼 B 가 들어간 포스터" loading="lazy" className="aspect-[1640/921] w-full object-cover" />
-            <Cap title="아래쪽">심볼 B 고리</Cap>
+          <div>
+            <img src={`${A}/use-poster-bottom.jpg`} alt="아래쪽에 심볼 B 가 들어간 포스터" loading="lazy" className="aspect-[3/2] w-full object-cover" />
+            <Cap title="포스터 아래쪽">심볼 B 고리</Cap>
           </div>
         </Sub>
 
