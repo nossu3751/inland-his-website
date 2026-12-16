@@ -3,6 +3,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getPublicEventTitle, getPublicPostTitle } from "./lookup";
 import { PaperPage } from "../../components/PaperPage";
+import { APP_STORE_PAUSED } from "../../content";
 
 // HIS 앱 공유 링크가 도착하는 페이지.
 //   https://www.inlandhis.com/app/post/<게시글 id>
@@ -156,8 +157,8 @@ export default async function OpenInAppPage({ params, searchParams }: Props) {
 
         <p className="mt-14 text-[15px] font-extrabold">아직 앱이 없다면</p>
         <div className="mt-4 flex w-full flex-col items-center gap-3 sm:flex-row sm:justify-center">
-          <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" className="btn btn-ink w-full justify-center sm:w-auto">
-            App Store에서 받기
+          <a href={APP_STORE_PAUSED ? undefined : APP_STORE_URL} aria-disabled={APP_STORE_PAUSED || undefined} target="_blank" rel="noopener noreferrer" className={`btn w-full justify-center sm:w-auto ${APP_STORE_PAUSED ? "is-locked" : "btn-ink"}`}>
+            {APP_STORE_PAUSED ? "App Store · 곧 다시 열려요" : "App Store에서 받기"}
           </a>
           <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" className="btn btn-ink w-full justify-center sm:w-auto">
             Google Play에서 받기

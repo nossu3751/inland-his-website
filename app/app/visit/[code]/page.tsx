@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PaperPage } from "../../../components/PaperPage";
+import { APP_STORE_PAUSED } from "../../../content";
 import { BulletinSheet, hasContent, preacherOf } from "./BulletinSheet";
 import { getVisitBulletins, getVisitEvent, isJoinOpen, type VisitEvent } from "./lookup";
 
@@ -262,8 +263,9 @@ export default async function VisitPage({ params, searchParams }: Props) {
               {en ? "Get the app" : "앱 받기"}
             </h3>
             <div className="mt-4 grid grid-cols-2 gap-2.5">
-              <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" className="r-btn r-btn-soft px-3 text-[15px]">
+              <a href={APP_STORE_PAUSED ? undefined : APP_STORE_URL} aria-disabled={APP_STORE_PAUSED || undefined} target="_blank" rel="noopener noreferrer" className={`r-btn r-btn-soft px-3 text-[15px] ${APP_STORE_PAUSED ? "is-locked flex-col gap-0 leading-tight" : ""}`}>
                 App Store
+                {APP_STORE_PAUSED && <span className="text-[12px] font-bold">{en ? "Back soon" : "곧 다시 열려요"}</span>}
               </a>
               <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" className="r-btn r-btn-soft px-3 text-[15px]">
                 Google Play

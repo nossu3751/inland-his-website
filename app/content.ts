@@ -18,6 +18,10 @@ export const PLACE = {
     "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3305.5!2d-117.7498!3d34.0565!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80c32dc8a1b1f1f1%3A0x0!2s1101+Glen+Ave%2C+Pomona%2C+CA+91768!5e0!3m2!1sen!2sus!4v1",
 };
 
+// App Store 에서 히즈앱이 잠시 내려가 있는 동안 true (2026-12-16, 애플 쪽 문제).
+// 다시 올라오면 false 로만 바꾸면 세 곳(홈 · /app/* · /app/visit/*)의 App Store 단추가 함께 풀린다.
+export const APP_STORE_PAUSED = true;
+
 export const LINKS = {
   youtube: "https://www.youtube.com/@inland_his",
   appStore: "https://apps.apple.com/us/app/%ED%9E%88%EC%A6%88%EC%95%B1/id6746176604",
@@ -141,6 +145,7 @@ export const COPY = {
       title: "교회 생활을 손안에, 히즈앱",
       body: "주보, 일일 QT, 성경, 일정, 교회 소식을 한 앱에서 봐요. 홈 화면 위젯으로 오늘의 말씀도 바로 꺼내요.",
       appStore: "App Store에서 받기",
+      appStorePaused: "App Store · 곧 다시 열려요",
       play: "Google Play에서 받기",
       shots: ["홈 화면", "주보", "성경"],
       widget: "홈 화면 위젯",
@@ -244,6 +249,7 @@ export const COPY = {
       title: "Church life in your pocket: the HIS app",
       body: "The bulletin, daily QT, the Bible, the calendar and church news in one app. A home screen widget brings up today's verse.",
       appStore: "Download on the App Store",
+      appStorePaused: "App Store · back soon",
       play: "Get it on Google Play",
       shots: ["Home", "Bulletin", "Bible"],
       widget: "Home screen widget",

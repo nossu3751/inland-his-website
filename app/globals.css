@@ -139,6 +139,8 @@ a { text-underline-offset: 0.22em; text-decoration-thickness: 0.08em; }
   .btn-quiet { background: var(--paper); color: var(--ink); }
   .btn-quiet:hover { background: #ebe9ef; }
   .btn-white { background: #fff; color: var(--ink); }
+  /* 잠긴 단추: 링크가 아니라서 들뜨지 않고, 옅은 면에 흐린 글씨 (2026-12-16 App Store 에서 히즈앱이 잠시 내려가 있는 동안) */
+  .btn.is-locked, .btn.is-locked:hover, .btn.is-locked:active { background: #e3e0ea; color: var(--soft); transform: none; cursor: default; }
   .text-link { font-weight: 800; color: var(--ink); text-decoration: underline; text-decoration-color: var(--brand); }
   .text-link:hover { color: var(--accent-text); }
 
@@ -236,6 +238,7 @@ a { text-underline-offset: 0.22em; text-decoration-thickness: 0.08em; }
   .reunion .r-btn:hover { transform: translateY(-2px); background: #2b3a37; }
   .reunion .r-btn-soft { background: #fff; color: var(--r-ink); }
   .reunion .r-btn-soft:hover { background: #fff; }
+  .reunion .r-btn.is-locked, .reunion .r-btn.is-locked:hover { background: rgb(255 255 255 / 0.55); color: var(--r-soft); transform: none; cursor: default; }
   .reunion .r-fruit { position: absolute; height: auto; pointer-events: none; user-select: none; animation: r-bob 5.6s ease-in-out infinite; }
   .reunion .r-pixel { image-rendering: pixelated; }
   .reunion .r-pet { animation: r-hop 2.4s steps(1, end) infinite; }
