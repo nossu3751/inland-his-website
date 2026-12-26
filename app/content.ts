@@ -18,9 +18,9 @@ export const PLACE = {
     "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3305.5!2d-117.7498!3d34.0565!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80c32dc8a1b1f1f1%3A0x0!2s1101+Glen+Ave%2C+Pomona%2C+CA+91768!5e0!3m2!1sen!2sus!4v1",
 };
 
-// App Store 에서 히즈앱이 잠시 내려가 있는 동안 true (2026-12-16, 애플 쪽 문제).
-// 다시 올라오면 false 로만 바꾸면 세 곳(홈 · /app/* · /app/visit/*)의 App Store 단추가 함께 풀린다.
-export const APP_STORE_PAUSED = true;
+// App Store 에서 히즈앱이 내려가 있는 동안만 true — 세 곳(홈 · /app/* · /app/visit/*)의 App Store 단추가 함께 잠긴다.
+// 2026-12-16 잠금(애플 쪽 문제) → 2026-12-26 다시 올라와서 풂.
+export const APP_STORE_PAUSED = false;
 
 export const LINKS = {
   youtube: "https://www.youtube.com/@inland_his",
